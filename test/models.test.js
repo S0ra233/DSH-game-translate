@@ -79,18 +79,22 @@ test('真实 DSH 适配：四协议请求/工具声明/流式结果、持久化�
 
 test('翻译委托仅调用 DSH 原生 startActivation，并把结构化结果交回主 Agent', async () => {
   const tools = [], activation = { childId: 'child-1', result: Promise.resolve({ stopReason: 'completed', structured: { results: [{ id: 't-1', translation: '你好', uncertain: false }] }, output: [] }), dispose: async () => {} };
-  let request;
-  const ctx = { tools: { register: tool => tools.push(tool) }, inject: () => {}, effect: () => {},
-    get: name => name === 'subagents' ? { getProvider: () => ({}), startActivation: async value => { request = value; return activation; } } : undefined };
+  let request, registeredProvider;
+  const ctx = { tools: { register: tool => tools.push(tool) },
+    inject: (_names, callback) => callback({ subagents: { registerProvider: provider => { registeredProvider = provider; } } }),
+    effect: () => {},
+    get: name => name === 'subagents' ? { getProvider: () => registeredProvider, startActivation: async value => { request = value; return activation; } } : undefined };
   const service = { models: { get: () => ({ provider: 'translation-route', model: 'test-model', maxTokens: 100 }) }, call: async () => ({ data: { id: 'p-1', target_ids: ['t-1'] } }) };
   registerDelegation(ctx, service);
+  assert.equal(registeredProvider.continuable, true);
+  assert.equal(typeof registeredProvider.prepareContinuable, 'function');
   const agent = { id: 'parent-1' }, exec = { agent, signal: new AbortController().signal };
   const started = await tools[0].execute({ project_id: 'project-1', package_id: 'p-1', model_id: 'configured-model' }, exec);
   assert.equal(started.child_id, 'child-1');
-  assert.equal(request.request.parent, agent);
-  assert.equal(request.request.agentOptions.provider, 'translation-route');
+  assert.equal(request.parent, agent);
+  assert.equal(request.agentOptions.provider, 'translation-route');
   assert.equal(request.delivery, 'parent');
-  assert.equal(request.request.outputSchema.type, 'object');
+  assert.equal(request.outputSchema.type, 'object');
   const result = await tools[1].execute({ child_id: 'child-1' }, exec);
   assert.equal(result.structured.results[0].translation, '你好');
   await assert.rejects(tools[1].execute({ child_id: 'child-1' }, { ...exec, agent: { id: 'other' } }));

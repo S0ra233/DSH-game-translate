@@ -81,7 +81,7 @@ The bundled `game-translation` Core includes extraction, review, translation, an
 
 ### Runtime and builds
 
-* **Runtime:** the native Windows window targets x64 and requires .NET Framework 4.8 and WebView2 Runtime. The plugin targets DSH `0.2.1-rc.3`, Cordis `~4.0.5`, Node.js `24.9+`, and Python `3.10+`; other versions have not been validated.
+* **Runtime:** the native Windows window targets x64 and requires .NET Framework 4.8 and WebView2 Runtime. The plugin targets DSH `0.2.2` / `0.3.0` (verified against `0.3.0-rc.3`), Cordis `4.x`, Node.js `24.9+`, and Python `3.10+`; other versions have not been validated.
 * **Prebuilt distribution:** release packages named `dsh-game-translate-<version>.tgz` contain the compiled frontend. Installation does not require another frontend build. For local development, run `npm ci` and `npm run build`.
 
 ### Modules

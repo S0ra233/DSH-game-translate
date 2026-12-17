@@ -79,7 +79,7 @@
 
 ### 环境与构建要求
 
-* **运行环境**：Windows 原生窗口面向 x64，需要 .NET Framework 4.8 与 WebView2 Runtime；目标适配 DSH `0.2.1-rc.3` / Cordis `~4.0.5` / Node.js `24.9+` / Python `3.10+`（其他版本尚未验收）。
+* **运行环境**：Windows 原生窗口面向 x64，需要 .NET Framework 4.8 与 WebView2 Runtime；目标适配 DSH `0.2.2` / `0.3.0`（已按 `0.3.0-rc.3` 验证）、Cordis `4.x`、Node.js `24.9+` 与 Python `3.10+`，其他版本尚未验收。
 * **开箱即用**：发行包 `dsh-game-translate-<version>.tgz` 已预编译包含前端 UI，安装后无需再次编译。本地开发调试可执行 `npm ci` 与 `npm run build`。
 
 ### 目录与模块划分
