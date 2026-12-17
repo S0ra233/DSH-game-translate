@@ -197,6 +197,9 @@ test('真实 Cordis 生命周期：官方工具/命令/Skill 服务加载并撤�
   // 此处只替代不参与本次工具注册的提示词座，不创建模型或调用网络。
   ctx.provide('systemPrompt', { tools: () => () => {} });
   const tools = ctx.plugin(ToolsService); await tools.await();
+  const toolRegistry = typeof ctx.tools.setRoot === 'function'
+    ? ctx.plugin(await import('@deepseek-ai/dsh-tool-registry-native')) : null;
+  if (toolRegistry) await toolRegistry.await();
   const commands = ctx.plugin(CommandRuntime); await commands.await();
   const skills = ctx.plugin(SkillRegistry); await skills.await();
   const plugin = ctx.plugin({ name: 'dsh-translate-test', inject: ['tools', 'commands', 'skills'], apply },
@@ -212,5 +215,7 @@ test('真实 Cordis 生命周期：官方工具/命令/Skill 服务加载并撤�
   }
   assert.equal(ctx.tools.get('translation_status'), undefined);
   assert.equal(await ctx.skills.get('game-translation'), undefined);
-  await skills.dispose(); await commands.dispose(); await tools.dispose();
+  await skills.dispose(); await commands.dispose();
+  if (toolRegistry) await toolRegistry.dispose();
+  await tools.dispose();
 });

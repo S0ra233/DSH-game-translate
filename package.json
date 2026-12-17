@@ -1,6 +1,6 @@
 {
   "name": "dsh-game-translate",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Conversation-bound game translation tools powered by the portable Game Translation Core",
   "type": "module",
   "main": "src/index.js",
@@ -31,15 +31,17 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": "0.2.1-rc.3"
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.5",
-    "@deepseek-ai/dsh-commands": "0.2.1-rc.3",
-    "@deepseek-ai/dsh-llm": "0.2.1-rc.3",
-    "@deepseek-ai/dsh-skill": "0.2.1-rc.3",
-    "@deepseek-ai/dsh-tools": "0.2.1-rc.3",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.3"
+    "@deepseek-ai/cordis": ">=4.0.5 <5.0.0",
+    "@deepseek-ai/dsh-commands": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
+    "@deepseek-ai/dsh-subagent": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.1 <0.2.3-0 || >=0.3.0-alpha.1 <0.3.1-0"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -77,16 +79,14 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-llm-pi-ai": "0.2.1-rc.3",
-    "@deepseek-ai/dsh-subagent": "0.2.1-rc.3",
-    "@earendil-works/pi-ai": "1.4.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "zod": "4.4.3"
+    "@earendil-works/pi-ai": "^1.4.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh": "^0.2.1-rc.3",
-    "esbuild": "^0.25.12"
+    "@deepseek-ai/dsh": "0.3.0-rc.3",
+    "esbuild": "^0.25.12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "author": "S0ra233",
   "repository": {

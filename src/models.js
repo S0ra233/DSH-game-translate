@@ -53,7 +53,8 @@ export class TranslationModels {
         baseURL: entry.baseURL, apiKeyEnv: entry.credentialRef, piProvider, modelErrors: new Map(),
         configuredMaxTokens: new Map([[entry.model, entry.maxTokens]]),
         streamIdleTimeoutMs: 180_000, maxRequestImageBytes: 20_971_520,
-        requestImagePixelBudget: 4_194_304, requestImageMaxBytes: 1_048_576,
+        maxRequestImages: 50, imageOffloadCountQuantum: 10, requestImageBudgetCount: 20,
+        requestImagePixelBudget: 4_194_304, maxImageBytes: 1_048_576, requestImageMaxBytes: 1_048_576,
         retryPolicy: { mode: 'normal', maxRetries: 2, retryableCodes: [], initialDelayMs: 500, maxDelayMs: 10000, jitterRatio: 0.1 } });
     }
     const previous = this.profiles; this.profiles = profiles;

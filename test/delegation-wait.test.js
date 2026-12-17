@@ -24,7 +24,7 @@ test('委托去重覆盖同时点击、运行中与已完成；显式重试、�
   assert.equal((await s.run('delegate',{...args,retry:true})).reused,true);
   s.children[0].complete(result);await Promise.resolve();assert.equal((await s.run('delegate',args)).reused,true);
   const retried=await s.run('delegate',{...args,retry:true});assert.notEqual(retried.child_id,a.child_id);
-  await s.run('delegate',{...args,model_id:'m'});assert.equal(s.requests.length,3);assert.equal(s.requests[2].request.agentOptions.provider,'configured');
+  await s.run('delegate',{...args,model_id:'m'});assert.equal(s.requests.length,3);assert.equal(s.requests[2].agentOptions.provider,'configured');
   s.setInvalid();await assert.rejects(s.run('delegate',args),/project changed/);
 });
 
